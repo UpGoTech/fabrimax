@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fabrimax — Coming Soon</title>
+  <meta name="description" content="Fabrimax is coming soon. A new destination for fabric, almost ready.">
+  <meta name="theme-color" content="#16110e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316110e'/%3E%3Cpath d='M8 22V10h2.2l5.8 8.2V10H18v12h-2.2L10 13.8V22H8z' fill='%23e7d7c1'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #16110e;
+      --cream: #f4eadc;
+      --muted: #b7a898;
+      --gold: #c6a15b;
+      --thread: rgba(198, 161, 91, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      min-height: 100%;
+      color: var(--cream);
+      background: var(--ink);
+      font-family: "Outfit", sans-serif;
+      font-weight: 300;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .cloth {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 42%, rgba(198, 161, 91, 0.14), transparent 62%),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 18px,
+          rgba(244, 234, 220, 0.025) 18px 19px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 18px,
+          rgba(244, 234, 220, 0.025) 18px 19px
+        ),
+        var(--ink);
+    }
+
+    .cloth::after {
+      content: "";
+      position: absolute;
+      inset: 8vh 7vw;
+      border: 1px solid rgba(244, 234, 220, 0.12);
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      max-width: 40rem;
+    }
+
+    .mark {
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    h1 {
+      margin-top: 1.15rem;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(3.4rem, 10vw, 6.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: #efe2cf;
+    }
+
+    .thread {
+      width: 4.5rem;
+      height: 1px;
+      margin: 1.6rem auto 1.35rem;
+      background: var(--thread);
+      transform-origin: center;
+      animation: draw 1.4s ease both;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+      max-width: 26rem;
+      margin: 0 auto;
+    }
+
+    footer {
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      bottom: 1.6rem;
+      text-align: center;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      color: rgba(183, 168, 152, 0.85);
+    }
+
+    @keyframes draw {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .thread { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cloth" aria-hidden="true"></div>
+  <main>
+    <p class="mark">Fabrimax</p>
+    <h1>Coming<br><em>soon</em></h1>
+    <div class="thread"></div>
+  </main>
+  <footer>fabrimax.in</footer>
+</body>
+</html>
